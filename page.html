@@ -187,6 +187,7 @@
           <th data-field="name" data-k="name">종목</th>
           <th data-field="market" data-k="market" class="opt">시장</th>
           <th data-field="demand_start" data-k="demand_start" class="opt">수요예측 시작</th>
+          <th data-field="demand_end" data-k="demand_end" class="opt">수요예측 마감</th>
           <th data-field="sub_start" data-k="sub_start">청약 시작</th>
           <th data-field="sub_end" data-k="sub_end">청약 마감</th>
           <th data-field="refund" data-k="refund">환불일</th>
@@ -584,7 +585,7 @@
       tr.addEventListener('click', () => { select(r.name); const d = parse(r.sub_start); view = { y: d.getUTCFullYear(), m: d.getUTCMonth() }; drawCal(); });
       const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; return td; };
       tr.append(
-        cell(r.name), cell(r.market, 'opt'), cell(fmtD(r.demand_start), 'opt'), cell(fmtD(r.sub_start)), cell(fmtD(r.sub_end)), cell(fmtD(r.refund)), cell(fmtD(r.listing)),
+        cell(r.name), cell(r.market, 'opt'), cell(fmtD(r.demand_start), 'opt'), cell(fmtD(r.demand_end), 'opt'), cell(fmtD(r.sub_start)), cell(fmtD(r.sub_end)), cell(fmtD(r.refund)), cell(fmtD(r.listing)),
         cell(won(r.price_final), 'num'), cell(won(r.band_low), 'num opt'), cell(won(r.band_high), 'num opt'), cell(r.underwriter, 'opt'), cell(r.note, 'opt')
       );
       return tr;
