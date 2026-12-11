@@ -33,7 +33,7 @@ KEY = os.environ.get("DART_API_KEY", "").strip()
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
 KST = dt.timezone(dt.timedelta(hours=9))
 ORDER = ["name", "market", "type", "demand_start", "demand_end", "sub_start", "sub_end", "refund", "listing",
-         "band_low", "band_high", "price_final", "underwriter", "inst_fee", "dart_rcp", "listed_shares", "offer_shares", "note", "doc_checked", "listing_docs", "withdrawn", "listing_src", "corp_code", "listing_probe"]
+         "band_low", "band_high", "price_final", "underwriter", "inst_fee", "dart_rcp", "listed_shares", "offer_shares", "note", "doc_checked", "listing_docs", "withdrawn", "listing_src", "corp_code", "listing_probe", "offer_rcp"]
 log_lines: list[str] = []
 SKIP = ""
 AUDIT = ROOT / "data" / "dart_audit.json"
@@ -351,8 +351,11 @@ def main() -> int:
         kinds_all = sorted(groups.get("증권의종류", []), key=lambda x: x.get("rcept_no", ""), reverse=True)
         if kinds_all:
             oc = to_int(kinds_all[0].get("stkcnt"))
-            if oc and oc != r.get("offer_shares"):
+            krcp = kinds_all[0].get("rcept_no") or ""
+            # 더 최신 신고서 기준으로 이미 고친 값(offer_rcp)이 있으면 옛 신고서 값으로 되돌리지 않음
+            if oc and oc != r.get("offer_shares") and krcp > (r.get("offer_rcp") or ""):
                 upd["offer_shares"] = oc
+                upd["offer_rcp"] = krcp
         conf = next((f for f in fs if "발행조건확정" in f.get("report_nm", "")), None)
         if conf and r.get("price_final") is None:
             k = next((x for x in groups.get("증권의종류", []) if x.get("rcept_no") == conf["rcept_no"]), None)
