@@ -55,9 +55,6 @@
 - 하나에어로다이내믹스: 변경 없음
 - 씨앤엠: 변경 없음
 - 엠비디: 변경 없음
-  ! 원문 zip 아님 (20261215000498): b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><result><status>014</status><message>\xed\x8c\x8c\xec\x9d\xbc\xec\x9d\xb4 \xec\xa1\xb4\xec\x9e\xac\xed\x95\x98\xec\xa7\x80 \xec\x95\x8a\xec\x8a'
-  ! 원문 zip 아님 (20261215000498): b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><result><status>014</status><message>\xed\x8c\x8c\xec\x9d\xbc\xec\x9d\xb4 \xec\xa1\xb4\xec\x9e\xac\xed\x95\x98\xec\xa7\x80 \xec\x95\x8a\xec\x8a'
-- 제이앤티지: dart_rcp=20261215000498, sub_start=2027-01-13, sub_end=2027-01-14, note=11월 최대 규모; 공모 철회(11/11, DART); 일정 정정(2026-11-12~2026-11-13→2027-01-13~2027-01-14, DART), refund=2027-01-18, offer_shares=3860000, offer_rcp=20261215000498, doc_checked=20261215000498
 - 에스에프씨: 변경 없음
 - 유캐스트: 변경 없음
 - 아델: 변경 없음
@@ -77,6 +74,8 @@
 - 엠디에스코리아: 변경 없음
 - 피지티: 변경 없음
 - 비엔케이스팩4호: 변경 없음
+  ! 원문 zip 아님 (20261215000498): b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><result><status>014</status><message>\xed\x8c\x8c\xec\x9d\xbc\xec\x9d\xb4 \xec\xa1\xb4\xec\x9e\xac\xed\x95\x98\xec\xa7\x80 \xec\x95\x8a\xec\x8a'
+- 제이앤티지: listing_docs=['20261111000314', '20261109000006', '20261104000145', '20261215000498']
 - 태석광학: 변경 없음
 - 이나인페이: 변경 없음
 - 씨아이에스케미칼: 변경 없음
